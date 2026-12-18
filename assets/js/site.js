@@ -8,7 +8,7 @@
   const header = document.querySelector('[data-header]');
   const menubar = document.querySelector('[data-menubar]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SPLIT = '.hero__title, h1.display, .display[style*="--red"], .two .title';   // keep in step with site.css section 10
+  const SPLIT = '.hero__title, h1.display, .display[style*="--red"], .two .title, .intro__text';   // keep in step with site.css section 10
   let lastY = scrollY, lockUntil = 0, ticking = false, spy = () => {};
 
   /* 1 ─ header */
