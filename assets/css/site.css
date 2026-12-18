@@ -102,6 +102,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .drawer__nav a:nth-child(2) { animation-delay: .04s; } .drawer__nav a:nth-child(3) { animation-delay: .08s; }
 .drawer__nav a:nth-child(4) { animation-delay: .12s; } .drawer__nav a:nth-child(5) { animation-delay: .16s; }
 .drawer__nav a:nth-child(6) { animation-delay: .2s; } .drawer__nav a:nth-child(7) { animation-delay: .24s; }
+.drawer__nav a:nth-child(8) { animation-delay: .28s; }
 .drawer__foot { display: grid; gap: 16px; font-size: 16px; animation: rise .5s .28s var(--ease) both; }
 .drawer__foot .btn { justify-self: start; }
 .drawer-open { overflow: hidden; }
@@ -179,6 +180,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .menu-section__note { flex-basis: 100%; max-width: 62ch; margin-top: 10px; font-size: 14px; color: var(--muted); }
 .menu-group { padding-top: clamp(48px, 7vw, 104px); border-top: 1px solid var(--line); }
 .menu-group__title { font: 500 clamp(64px, 12vw, 200px)/.8 var(--display); text-transform: uppercase; color: var(--navy); letter-spacing: var(--track); }
+.menu-section__fine { margin-top: 18px; font-size: 12.5px; font-style: italic; color: var(--muted); max-width: 70ch; }
 .menu__foot { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); max-width: 70ch; }
 
 .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(28px, 3.2vw, 52px) clamp(28px, 4.5vw, 72px); }
@@ -243,6 +245,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .panel__go { margin-top: 18px; font: 500 13px/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
 .panel__go::after { content: " →"; display: inline-block; transition: transform .3s var(--ease); }
 .panel:hover .panel__go::after { transform: translateX(6px); }
+.triptych--4 { grid-template-columns: repeat(4, 1fr); }
+.triptych--4 .panel__title { font-size: clamp(44px, 4.6vw, 88px); }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .triptych--4 { grid-template-columns: repeat(2, 1fr); }
+  .triptych--4 .panel { min-height: 64svh; }
+  .triptych--4 .panel__title { font-size: clamp(52px, 7vw, 96px); }
+}
 
 .rituals { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 clamp(16px, 2vw, 32px); margin-top: clamp(32px, 4vw, 64px); }
 .ritual { position: relative; padding: 18px 0 26px; border-top: 1px solid rgba(251, 226, 236, .4); }
@@ -340,6 +349,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .site-footer li + li, .site-footer p + p { margin-top: 8px; }
 .site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .site-footer__small { margin-top: 14px; opacity: .75; }
+.site-footer__small + .site-footer__small { margin-top: 6px; font-size: .92em; }
+.fine { font-size: 13px; line-height: 1.5; color: var(--muted); }
 .site-footer__legal { opacity: .6; font-size: 13.5px; }
 @media (max-width: 759px) { .site-footer__grid { grid-template-columns: 1fr 1fr; } }
 

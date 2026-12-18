@@ -80,17 +80,20 @@
   }
 
   /* 4 ─ today: opening hours and the daily ritual, in Penticton time */
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver', weekday: 'short', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
     .formatToParts(new Date()).reduce((o, p) => (o[p.type] = p.value, o), {});
   const dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday.slice(0, 3));
   const now = Number(parts.hour) * 60 + Number(parts.minute);
+  const md = parts.month + '-' + parts.day;
   const mins = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
   const clock = (t) => { const [h, m] = t.split(':').map(Number); const hh = h % 12 || 12; return hh + (m ? ':' + String(m).padStart(2, '0') : '') + (h % 24 < 12 ? 'am' : 'pm'); };
 
   document.querySelectorAll('[data-open-now]').forEach((el) => {
     try {
-      const today = JSON.parse(el.dataset.hours).find((h) => h.days.includes(dow));
+      const list = JSON.parse(el.dataset.hours);           /* special days (Christmas) carry a date and win */
+      const today = list.find((h) => h.date === md) || list.find((h) => h.days && h.days.includes(dow));
       if (!today) return;
+      if (today.closed) { el.textContent = 'Closed today'; return; }
       const open = now >= mins(today.open) && now < mins(today.close);
       el.textContent = open ? `Open now until ${clock(today.close)}` : `Today ${today.text}`;
     } catch (err) { /* keep the fallback text already in the page */ }
