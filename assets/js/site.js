@@ -116,7 +116,7 @@
       if (!entries[0].isIntersecting) return;
       near.disconnect();
       const s = document.createElement('script');
-      s.src = '/assets/js/ripple.js' + (document.querySelector('script[src*="site.js"]')?.src.match(/\?.*$/)?.[0] || '');
+      s.src = document.querySelector('script[src*="/site.js"]').src.replace('/site.js', '/ripple.js');   // same folder and ?v= stamp, also on the preview's sub-path
       document.body.append(s);
     }, { rootMargin: '600px 0px' });
     near.observe(foot);
