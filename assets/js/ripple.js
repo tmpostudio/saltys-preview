@@ -23,8 +23,8 @@
       float t=.05*(.75+.5*n(gl_FragCoord.xy*k));                           // brush wobble on the edge
       float w=fwidth(l)*.7;
       vec3 navy=vec3(33,59,116)/255.;
-      vec3 c=mix(navy,vec3(.98)*.11+navy*.89,smoothstep(t-w,t+w,l));        // light tone
-      o=vec4(mix(c,navy*.87,smoothstep(t-w,t+w,-l*1.2)),1);                  // shadow tone
+      vec3 c=mix(navy,vec3(.98)*.055+navy*.945,smoothstep(t-w,t+w,l));        // light tone
+      o=vec4(mix(c,navy*.935,smoothstep(t-w,t+w,-l*1.2)),1);                  // shadow tone
     }`));
   gl.bindAttribLocation(prog, 0, 'p');
   gl.linkProgram(prog);
