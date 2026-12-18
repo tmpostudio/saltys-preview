@@ -1,6 +1,7 @@
 /* Saltys Beach House — plain JavaScript, no dependencies.
    1 header (solid on scroll, hides on the way down)   2 mobile drawer
-   3 menu sub-nav (scroll-spy, sliding pill)            4 today: hours + ritual   5 reveal on scroll */
+   3 menu sub-nav (scroll-spy, sliding pill)            4 today: hours + ritual   5 reveal on scroll
+   6 footer water (ripple.js, fetched only when the footer comes near) */
 (() => {
   const root = document.documentElement;
   const header = document.querySelector('[data-header]');
@@ -107,6 +108,19 @@
     const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
     reveals.forEach((el) => io.observe(el));
   } else reveals.forEach((el) => el.classList.add('is-in'));
+
+  /* 6 ─ footer water: nothing is downloaded until the footer is about a screen away */
+  const foot = document.querySelector('.site-footer');
+  if (foot && 'IntersectionObserver' in window && !reduce && window.WebGL2RenderingContext) {
+    const near = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      near.disconnect();
+      const s = document.createElement('script');
+      s.src = '/assets/js/ripple.js' + (document.querySelector('script[src*="site.js"]')?.src.match(/\?.*$/)?.[0] || '');
+      document.body.append(s);
+    }, { rootMargin: '600px 0px' });
+    near.observe(foot);
+  }
 
   onScroll();
 })();
