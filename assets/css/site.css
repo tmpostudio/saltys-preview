@@ -345,23 +345,24 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 /* 9 ─ footer ────────────────────────────────────────────────────────────── */
-.site-footer { background: var(--navy); color: var(--base); padding-block: clamp(48px, 7vw, 104px) 28px; font-size: 16px; }
+.site-footer { background: var(--navy); color: var(--base); padding-block: clamp(48px, 7vw, 104px) 28px; font-size: 18px; }
 .site-footer__top { display: flex; }
 .site-footer__logo { display: block; }
-.site-footer__logo img { display: block; height: clamp(140px, 16vw, 230px); width: auto; }
-.site-footer__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px clamp(20px, 3vw, 56px); padding-block: clamp(32px, 5vw, 64px); }
+.site-footer__logo img { display: block; height: clamp(48px, 4.8vw, 69px); width: auto; }
+.site-footer__grid { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 32px clamp(32px, 4vw, 72px); padding-block: clamp(32px, 5vw, 64px); }
 .site-footer h2 { font: 500 12px/1.2 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--pink); margin-bottom: 14px; }
 .site-footer li + li, .site-footer p + p { margin-top: 8px; }
 .site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.site-footer__small { margin-top: 14px; opacity: .75; }
-.site-footer__small + .site-footer__small { margin-top: 6px; font-size: .92em; }
+.site-footer__small { max-width: 34ch; margin-top: 14px; font-size: 16px; opacity: .75; }
+.site-footer__small + .site-footer__small { margin-top: 6px; font-size: 14.75px; }
 .fine { font-size: 13px; line-height: 1.5; color: var(--muted); }
 .site-footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 13.5px; }
 .site-footer__legal p + p { margin-top: 0; }
 .site-footer__legal > p:first-child, .site-footer__credit span { opacity: .6; }
 .site-footer__credit { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 .site-footer__credit a { text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 759px) { .site-footer__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 899px) { .site-footer__grid { grid-template-columns: 1fr 1fr; justify-content: stretch; } }
+@media (max-width: 599px) { .site-footer__grid > div:nth-child(-n+2) { grid-column: 1 / -1; } }
 
 /* 10 ─ motion ───────────────────────────────────────────────────────────── */
 @view-transition { navigation: auto; }
