@@ -20,7 +20,7 @@
     void main(){
       vec2 g=vec2(H(vec2(1.5,0))-H(vec2(-1.5,0)),H(vec2(0,1.5))-H(vec2(0,-1.5)));
       float l=dot(g,vec2(-.6,-.8));                                         // slope facing the light (top left)
-      float t=.035*(.75+.5*n(gl_FragCoord.xy*k));                           // brush wobble on the edge
+      float t=.05*(.75+.5*n(gl_FragCoord.xy*k));                           // brush wobble on the edge
       float w=fwidth(l)*.7;
       vec3 navy=vec3(33,59,116)/255.;
       vec3 c=mix(navy,vec3(.98)*.11+navy*.89,smoothstep(t-w,t+w,l));        // light tone
@@ -83,7 +83,7 @@
 
   // A small soft dent in the surface, like a fingertip dragged through water
   const drop = (cx, cy, amt) => {
-    const r = 3, r0 = Math.floor(cx - r), r1 = Math.ceil(cx + r), c0 = Math.floor(cy - r), c1 = Math.ceil(cy + r);
+    const r = 2, r0 = Math.floor(cx - r), r1 = Math.ceil(cx + r), c0 = Math.floor(cy - r), c1 = Math.ceil(cy + r);
     for (let y = Math.max(1, c0); y <= Math.min(Hh - 2, c1); y++) for (let x = Math.max(1, r0); x <= Math.min(W - 2, r1); x++) {
       const d = Math.hypot(x - cx, y - cy) / r;
       if (d < 1) hgt[y * W + x] -= amt * (0.5 + 0.5 * Math.cos(Math.PI * d));
