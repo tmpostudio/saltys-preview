@@ -189,13 +189,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(28px, 3.2vw, 52px) clamp(28px, 4.5vw, 72px); }
 .item { position: relative; scroll-margin-top: calc(var(--header-h) + var(--bar-h) + 16px); }
 .item__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.item__name { font: 500 clamp(22px, 1.9vw, 27px)/1.02 var(--display); text-transform: uppercase; text-wrap: balance; letter-spacing: var(--track-sm); }
+.item__name { font: 700 clamp(19px, 1.6vw, 23px)/1.1 var(--ui); text-transform: uppercase; text-wrap: balance; letter-spacing: .01em; }
 .item__oz { font: 400 11px/1 var(--mono); text-transform: none; letter-spacing: 0; color: var(--muted); vertical-align: .7em; margin-left: 4px; white-space: nowrap; }
 .item__price { flex: none; font: 500 15px/1 var(--mono); font-variant-numeric: tabular-nums; }
-.item__desc { margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: var(--muted); max-width: 48ch; }
+.item__desc, .item__list { font-family: var(--ui); }
+.item__desc { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--muted); max-width: 48ch; }
 .item__sizes, .item__addons, .item__list { margin-top: 10px; font-size: 12.5px; line-height: 1.5; }
 .item__sizes li, .item__addons li { display: flex; gap: 12px; }
 .item__sizes b, .item__addons b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.item__sizes span, .item__addons span { font: 400 14px/1.5 var(--ui); }
 .item__sizes { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .item__sizes span { color: var(--muted); }
 .item__list { color: var(--muted); }
@@ -217,7 +219,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .pours__head, .pour { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; }
 .pours__head span { padding-bottom: 10px; text-align: right; font: 500 11px/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .pour { padding: 14px 0 13px; border-top: 1px solid var(--line); row-gap: 4px; scroll-margin-top: calc(var(--header-h) + var(--bar-h) + 16px); }
-.pour .item__name { font-size: clamp(19px, 1.7vw, 24px); }
+.pour .item__name { font-size: clamp(17px, 1.45vw, 21px); }
 .pour .item__feat { margin: 0 0 0 8px; vertical-align: .3em; }
 .pour__price { text-align: right; font: 500 14.5px/1 var(--mono); font-variant-numeric: tabular-nums; }
 .pour__price--none { color: var(--line); }
