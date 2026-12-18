@@ -7,19 +7,24 @@
   const gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
   if (!foot || !gl) return;                                 // no WebGL2: the plain navy footer stays
 
-  const C2 = 0.3, DAMP = 0.985, STEPS = 2;                 // wave speed² (stable below .5), damping per step
+  const C2 = 0.05, DAMP = 0.993;                           // slow, lazy waves: wave speed² per step (stable below .5), damping per step
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;' + src); gl.compileShader(s); return s; };
   const prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'in vec2 p;out vec2 uv;void main(){uv=p*.5+.5;uv.y=1.-uv.y;gl_Position=vec4(p,0,1);}'));
+  // Painted look: the lit and shaded sides of each ripple become flat tones with hard, slightly wobbly edges
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `
-    uniform sampler2D h;uniform vec2 px;in vec2 uv;out vec4 o;
+    uniform sampler2D h;uniform vec2 px;uniform float k;in vec2 uv;out vec4 o;
     float H(vec2 d){return texture(h,uv+d*px).r;}
+    float r(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(r(i),r(i+vec2(1,0)),f.x),mix(r(i+vec2(0,1)),r(i+1.),f.x),f.y);}
     void main(){
-      vec2 g=vec2(H(vec2(1,0))-H(vec2(-1,0)),H(vec2(0,1))-H(vec2(0,-1)));   // slope
-      float c=H(vec2(1,0))+H(vec2(-1,0))+H(vec2(0,1))+H(vec2(0,-1))-4.*H(vec2(0));  // curvature: focuses light like a lens
-      float l=dot(g,vec2(-.6,-.8));                                         // light from the top left
+      vec2 g=vec2(H(vec2(1.5,0))-H(vec2(-1.5,0)),H(vec2(0,1.5))-H(vec2(0,-1.5)));
+      float l=dot(g,vec2(-.6,-.8));                                         // slope facing the light (top left)
+      float t=.035*(.75+.5*n(gl_FragCoord.xy*k));                           // brush wobble on the edge
+      float w=fwidth(l)*.7;
       vec3 navy=vec3(33,59,116)/255.;
-      o=vec4(navy+l*.16+max(l,0.)*max(l,0.)*.6-c*.10,1);
+      vec3 c=mix(navy,vec3(.98)*.11+navy*.89,smoothstep(t-w,t+w,l));        // light tone
+      o=vec4(mix(c,navy*.87,smoothstep(t-w,t+w,-l*1.2)),1);                  // shadow tone
     }`));
   gl.bindAttribLocation(prog, 0, 'p');
   gl.linkProgram(prog);
@@ -35,18 +40,19 @@
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-  const uPx = gl.getUniformLocation(prog, 'px');
+  const uPx = gl.getUniformLocation(prog, 'px'), uK = gl.getUniformLocation(prog, 'k');
 
   let W = 0, Hh = 0, cell = 5, hgt, vel, raf = 0, seen = false, last = null, calm = 0;
 
   const size = () => {
     const r = foot.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-    cell = Math.max(5, Math.sqrt(r.width * r.height / 30000));   // ~30k cells at most
+    cell = Math.max(6, Math.sqrt(r.width * r.height / 30000));   // ~30k cells at most
     W = Math.ceil(r.width / cell) + 2; Hh = Math.ceil(r.height / cell) + 2;
     hgt = new Float32Array(W * Hh); vel = new Float32Array(W * Hh);
     cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
     gl.viewport(0, 0, cv.width, cv.height);
     gl.uniform2f(uPx, 1 / W, 1 / Hh);
+    gl.uniform1f(uK, 1 / (7 * dpr));                            // wobble grain ~7 CSS px
     draw();
   };
 
@@ -67,10 +73,9 @@
 
   const tick = () => {
     raf = 0;
-    let e = 0;
-    for (let s = 0; s < STEPS; s++) e = step();
+    const e = step();
     draw();
-    calm = e < 1e-6 * W * Hh ? calm + 1 : 0;
+    calm = e < 1e-7 * W * Hh ? calm + 1 : 0;
     if (calm > 30) { hgt.fill(0); vel.fill(0); draw(); return; }   // water is flat again: stop spending frames
     if (seen) raf = requestAnimationFrame(tick);
   };
@@ -78,7 +83,7 @@
 
   // A small soft dent in the surface, like a fingertip dragged through water
   const drop = (cx, cy, amt) => {
-    const r = 2.2, r0 = Math.floor(cx - r), r1 = Math.ceil(cx + r), c0 = Math.floor(cy - r), c1 = Math.ceil(cy + r);
+    const r = 3, r0 = Math.floor(cx - r), r1 = Math.ceil(cx + r), c0 = Math.floor(cy - r), c1 = Math.ceil(cy + r);
     for (let y = Math.max(1, c0); y <= Math.min(Hh - 2, c1); y++) for (let x = Math.max(1, r0); x <= Math.min(W - 2, r1); x++) {
       const d = Math.hypot(x - cx, y - cy) / r;
       if (d < 1) hgt[y * W + x] -= amt * (0.5 + 0.5 * Math.cos(Math.PI * d));
@@ -90,7 +95,7 @@
     if (last) {
       const dx = x - last[0], dy = y - last[1], dist = Math.hypot(dx, dy);
       if (dist > 40) { last = [x, y]; return; }                  // a jump, not a drag
-      const amt = Math.min(dist, 4) * 0.12, n = Math.ceil(dist);
+      const amt = Math.min(dist, 4) * 0.08, n = Math.ceil(dist);
       for (let k = 1; k <= n; k++) drop(last[0] + dx * k / n, last[1] + dy * k / n, amt / Math.sqrt(n));
     }
     last = [x, y];
