@@ -56,6 +56,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .kicker { font: 500 13px/1.2 var(--ui); letter-spacing: .18em; text-transform: uppercase; }
 .display { font: 500 clamp(56px, 10vw, 152px)/.94 var(--display); text-transform: uppercase; letter-spacing: var(--track); }
+.display--88 { font-size: clamp(48px, 7vw, 88px); }   /* home section titles: Rituals, The Pearl, Visit us */
 .title { font: 500 clamp(36px, 5vw, 72px)/1 var(--display); text-transform: uppercase; letter-spacing: var(--track); }
 .lede { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; max-width: 46ch; }
 .link { display: inline-block; font: 500 14px/1 var(--ui); letter-spacing: .12em; text-transform: uppercase; padding-bottom: 6px; background: linear-gradient(currentColor, currentColor) 0 100%/100% 1px no-repeat; transition: background-size .3s var(--ease); }
@@ -290,8 +291,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hours__row.is-today dt, .hours__row.is-today dd { font-weight: 700; }
 .hours__row dd { white-space: nowrap; }
 
-.hiring { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: clamp(28px, 4vw, 48px); }
-.hiring .title { font-size: clamp(30px, 3.6vw, 52px); }
+.hiring { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: clamp(12px, 1.2vw, 16px); }
+.hiring .title { font-size: clamp(20px, 1.9vw, 26px); }
 
 @media (max-width: 899px) {
   .triptych { grid-template-columns: 1fr; }
@@ -379,10 +380,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hero__body > *:nth-child(3) { animation-delay: .16s; }
   .hero__body > *:nth-child(4) { animation-delay: .24s; }
   .hero__body > *:nth-child(5) { animation-delay: .32s; }
+  /* title text reveal (site.js 5b): words rise out of a mask, quick and eased */
+  .js :is(.hero__title, h1.display, .display[style*="--red"], .two .title):not(.is-split) { animation: wait-split 0s 1.2s both; }   /* hidden until split; shows anyway if the script never runs */
+  .hero__body > .hero__title { animation: none; }
+  .sw { display: inline-block; vertical-align: top; padding: .12em .06em; margin: -.12em -.06em; clip-path: inset(-.5em -.2em 0 -.2em); }
+  .sw > span { display: inline-block; transform: translateY(110%); transition: transform .8s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(.06s + var(--i) * .055s); }
+  .is-in > .sw > span { transform: none; }
 }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
 @keyframes settle { from { transform: scale(1.06); } }
+@keyframes wait-split { from { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

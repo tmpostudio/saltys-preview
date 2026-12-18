@@ -1,12 +1,14 @@
 /* Saltys Beach House — plain JavaScript, no dependencies.
    1 header (solid on scroll, hides on the way down)   2 mobile drawer
    3 menu sub-nav (scroll-spy, sliding pill)            4 today: hours + ritual   5 reveal on scroll
+   5b title text: words rise in, one after another (text stays in the HTML; split only in the browser)
    6 footer water (ripple.js, fetched only when the footer comes near) */
 (() => {
   const root = document.documentElement;
   const header = document.querySelector('[data-header]');
   const menubar = document.querySelector('[data-menubar]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SPLIT = '.hero__title, h1.display, .display[style*="--red"], .two .title';   // keep in step with site.css section 10
   let lastY = scrollY, lockUntil = 0, ticking = false, spy = () => {};
 
   /* 1 ─ header */
@@ -108,6 +110,19 @@
     const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
     reveals.forEach((el) => io.observe(el));
   } else reveals.forEach((el) => el.classList.add('is-in'));
+
+  /* 5b ─ title text reveal: hero titles on load, red titles when they scroll in */
+  const splits = document.querySelectorAll(SPLIT);
+  if (!reduce && 'IntersectionObserver' in window) {
+    splits.forEach((el) => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.setAttribute('aria-label', words.join(' '));
+      el.innerHTML = words.map((w, i) => `<span class="sw" aria-hidden="true"><span style="--i:${i}">${w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])}</span></span>`).join(' ');
+      el.classList.add('is-split');
+    });
+    const tio = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); tio.unobserve(en.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    requestAnimationFrame(() => splits.forEach((el) => tio.observe(el)));
+  }
 
   /* 6 ─ footer water: nothing is downloaded until the footer is about a screen away */
   const foot = document.querySelector('.site-footer');
