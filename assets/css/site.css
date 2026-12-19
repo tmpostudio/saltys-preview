@@ -16,7 +16,8 @@
   --red: #D53022;
   --navy: #213B74;
   --pink: #FBE2EC;
-  --base: #FCFCFC;        /* page background: neutral near-white */
+  --base: #FAFAFA;        /* page background: neutral off-white */
+  --card: #FFFFFF;        /* bright white cards that sit on the base */
   --shade: #F1F1F1;       /* fills that sit on the base (tab track, hiring strip) */
   --ink: #231F20;
   --muted: rgba(35, 31, 32, .66);
@@ -238,7 +239,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .band .kicker + .display, .band .kicker + .title { margin-top: 14px; }
 
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) clamp(140px, 22vw, 340px); gap: clamp(24px, 6vw, 96px); align-items: end; }
-.intro__text { font: 500 clamp(34px, 5.4vw, 88px)/1.02 var(--display); text-transform: uppercase; color: var(--red); text-wrap: balance; letter-spacing: var(--track); }
+.intro__text { font: 500 clamp(32px, 4.2vw, 60px)/1.02 var(--display); text-transform: uppercase; color: var(--red); text-wrap: balance; letter-spacing: var(--track); }
 .intro .stamp { color: var(--navy); }
 .intro__meta { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: clamp(24px, 3vw, 40px); align-items: center; }
 
@@ -254,9 +255,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .panel:hover .panel__go::after { transform: translateX(6px); }
 .triptych--4 { grid-template-columns: repeat(4, 1fr); }
 .triptych--4 .panel__title { font-size: clamp(44px, 4.6vw, 88px); }
+/* menu cards: full-bleed photo panels, separated like cards, with a hairline and a soft shadow that grows as the card lifts */
+.cards { gap: clamp(10px, 1.2vw, 16px); padding: clamp(10px, 1.2vw, 16px) clamp(10px, 1.2vw, 16px) clamp(64px, 7vw, 96px); background: var(--base); }
+.cards .panel { border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); box-shadow: 0 2px 6px rgb(var(--scrim) / .05); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.cards .panel:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgb(var(--scrim) / .1); }
+.cards .panel__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.cards .panel { display: flex; flex-direction: column; min-height: clamp(336px, 62svh, 688px); }   /* 20% shorter than the full-bleed panels */
+.cards .panel__title { margin-bottom: auto; padding-bottom: 24px; }   /* title at the top, text and link stay at the bottom */
+.cards .panel__text { font-size: 21px; line-height: 1.35; }
+.cards .panel::after { background: linear-gradient(rgb(var(--scrim) / .16), rgb(var(--scrim) / .16)), linear-gradient(rgb(var(--scrim) / .5), rgb(var(--scrim) / 0) 34%), linear-gradient(to top, rgb(var(--scrim) / .78), rgb(var(--scrim) / 0) 50%); }
 @media (min-width: 900px) and (max-width: 1199px) {
   .triptych--4 { grid-template-columns: repeat(2, 1fr); }
   .triptych--4 .panel { min-height: 64svh; }
+  .cards.triptych--4 .panel { min-height: 51svh; }
   .triptych--4 .panel__title { font-size: clamp(52px, 7vw, 96px); }
 }
 
@@ -270,10 +281,25 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .ritual.is-today { margin: 0 -14px; padding-inline: 14px; background: var(--pink); color: var(--navy); border-color: var(--pink); }
 .ritual.is-today .ritual__day { color: var(--navy); }
 .ritual.is-today::before { content: "Today"; position: absolute; top: 14px; right: 14px; font: 500 11px/1 var(--ui); letter-spacing: .16em; text-transform: uppercase; }
+/* home rituals, light version: no navy fill, red type, today's card in solid red */
+.rituals-light { padding-top: clamp(24px, 3vw, 48px); }   /* sits right after the menu cards on the same background, so less space above */
+.rituals-light .ritual { border-top-color: color-mix(in srgb, var(--red) 35%, transparent); color: var(--red); }
+.rituals-light .ritual__day { color: var(--red); }
+.rituals-light .ritual.is-today { background: var(--red); border-color: var(--red); color: #fff; }
+.rituals-light .ritual.is-today .ritual__day { color: #fff; }
 @media (min-width: 1100px) {   /* one row of days; today's pink card runs down to the bottom edge of the section */
   #rituals { padding-bottom: 0; }
   .rituals { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
   .ritual { padding-bottom: clamp(32px, 4vw, 60px); }
+}
+@media (min-width: 1100px) and (hover: hover) {   /* home rituals (mouse only, touch keeps every deal visible): off-white cards tucked under the next section; hover pops one up to show the deal */
+  .rituals-light { overflow: clip; }
+  .rituals-light .rituals { gap: 0 12px; }
+  .rituals-light .ritual { margin: 0; padding: 18px 18px clamp(32px, 4vw, 48px); background: var(--card); border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); border-bottom: 0;
+    box-shadow: 0 -2px 8px rgb(var(--scrim) / .04); transform: translateY(calc(100% - 96px)); transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
+  .rituals-light .ritual__day { margin-bottom: 56px; }   /* the deal sits well below the day name, out of sight until the card pops up */
+  .rituals-light .ritual:hover { transform: none; box-shadow: 0 -10px 28px rgb(var(--scrim) / .1); }
+  .rituals-light .ritual.is-today { transform: none; border-color: var(--red); }
 }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
@@ -299,13 +325,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* hiring tab: a slip of paper peeking up from behind the footer, right-aligned */
 .hiring-peek { position: relative; z-index: 0; margin-bottom: -40px; }
 .hiring-peek .wrap { display: flex; justify-content: flex-end; }
-.hiring { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 6px 20px; padding: 14px 24px 54px; background: var(--shade); color: var(--ink); text-decoration: none; border-radius: 3px 3px 0 0; box-shadow: 0 -1px 0 var(--line); transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.34, 1.4, .5, 1); }
-.hiring:hover, .hiring:focus-visible { transform: translateY(-8px) rotate(5deg); }
+.hiring { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 6px 20px; padding: 14px 24px 54px; background: var(--card); color: var(--red); text-decoration: none; border-radius: 3px 3px 0 0; border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); box-shadow: 0 -2px 8px rgb(var(--scrim) / .04);   /* red on white passes AA; red on --shade does not */ transition: transform .4s cubic-bezier(.34, 1.4, .5, 1); }
+.hiring:hover, .hiring:focus-visible { transform: translateY(-18px); }
 .hiring .title { font-size: clamp(20px, 1.9vw, 26px); }
 
 @media (max-width: 899px) {
   .triptych { grid-template-columns: 1fr; }
   .panel { min-height: 62svh; }
+  .cards.triptych--4 .panel { min-height: 50svh; }
   .split { grid-template-columns: 1fr; }
   .split--flip .split__media { order: 0; }
   .split__media { min-height: 56svh; }
