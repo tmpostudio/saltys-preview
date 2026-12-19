@@ -244,9 +244,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .triptych { display: grid; grid-template-columns: repeat(3, 1fr); }
 .panel { position: relative; display: grid; align-content: end; min-height: clamp(420px, 78svh, 860px); padding: clamp(20px, 3vw, 40px); color: #fff; overflow: hidden; isolation: isolate; }
-.panel img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.panel img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
 .panel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(var(--scrim) / .16), rgb(var(--scrim) / .16)), linear-gradient(to top, rgb(var(--scrim) / .78), rgb(var(--scrim) / 0) 58%); transition: background-color .4s; }
-.panel:hover img { transform: scale(1.05); }
+.panel:hover img { transform: scale(1.075); }
 .panel__title { font: 500 clamp(52px, 7vw, 120px)/.94 var(--display); text-transform: uppercase; letter-spacing: var(--track); }
 .panel__text { margin-top: 10px; font-size: 16.5px; line-height: 1.4; max-width: 32ch; }
 .panel__go { margin-top: 18px; font: 500 13px/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
@@ -273,7 +273,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (min-width: 1100px) {   /* one row of days; today's pink card runs down to the bottom edge of the section */
   #rituals { padding-bottom: 0; }
   .rituals { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
-  .ritual { padding-bottom: clamp(64px, 8vw, 120px); }
+  .ritual { padding-bottom: clamp(32px, 4vw, 60px); }
 }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
@@ -296,7 +296,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hours__row.is-today dt, .hours__row.is-today dd { font-weight: 700; }
 .hours__row dd { white-space: nowrap; }
 
-.hiring { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: clamp(12px, 1.2vw, 16px); }
+/* hiring tab: a slip of paper peeking up from behind the footer, right-aligned */
+.hiring-peek { position: relative; z-index: 0; margin-bottom: -40px; }
+.hiring-peek .wrap { display: flex; justify-content: flex-end; }
+.hiring { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 6px 20px; padding: 14px 24px 54px; background: var(--shade); color: var(--ink); text-decoration: none; border-radius: 3px 3px 0 0; box-shadow: 0 -1px 0 var(--line); transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.34, 1.4, .5, 1); }
+.hiring:hover, .hiring:focus-visible { transform: translateY(-8px) rotate(5deg); }
 .hiring .title { font-size: clamp(20px, 1.9vw, 26px); }
 
 @media (max-width: 899px) {
@@ -351,7 +355,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 /* 9 ─ footer ────────────────────────────────────────────────────────────── */
-.site-footer { position: relative; isolation: isolate; background: var(--navy); color: var(--base); padding-block: clamp(40px, 5vw, 72px) 28px; font-size: 18px; }
+.site-footer { position: relative; z-index: 1; isolation: isolate; background: var(--navy); color: var(--base); padding-block: clamp(40px, 5vw, 72px) 28px; font-size: 18px; }
 .site-footer__main { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; padding-bottom: clamp(64px, 10vw, 128px); }
 .site-footer__logo { display: block; flex: none; }
 .site-footer__water { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }   /* ripple.js */
