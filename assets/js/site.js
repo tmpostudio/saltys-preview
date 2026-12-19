@@ -2,7 +2,7 @@
    1 header (solid on scroll, hides on the way down)   2 mobile drawer
    3 menu sub-nav (scroll-spy, sliding pill)            4 today: hours + ritual   5 reveal on scroll
    5b title text: words rise in, one after another (text stays in the HTML; split only in the browser)
-   6 footer water (ripple.js, fetched only when the footer comes near) */
+   6 footer lake: ski boat + glints (boat.js, fetched only when the footer comes near; ripple.js is kept but not loaded) */
 (() => {
   const root = document.documentElement;
   const header = document.querySelector('[data-header]');
@@ -124,14 +124,14 @@
     requestAnimationFrame(() => splits.forEach((el) => tio.observe(el)));
   }
 
-  /* 6 ─ footer water: nothing is downloaded until the footer is about a screen away */
+  /* 6 ─ footer lake: nothing is downloaded until the footer is about a screen away */
   const foot = document.querySelector('.site-footer');
-  if (foot && 'IntersectionObserver' in window && !reduce && window.WebGL2RenderingContext) {
+  if (foot && 'IntersectionObserver' in window && !reduce) {
     const near = new IntersectionObserver((entries) => {
       if (!entries[0].isIntersecting) return;
       near.disconnect();
       const s = document.createElement('script');
-      s.src = document.querySelector('script[src*="/site.js"]').src.replace('/site.js', '/ripple.js');   // same folder and ?v= stamp, also on the preview's sub-path
+      s.src = document.querySelector('script[src*="/site.js"]').src.replace('/site.js', '/boat.js');   // same folder and ?v= stamp, also on the preview's sub-path
       document.body.append(s);
     }, { rootMargin: '600px 0px' });
     near.observe(foot);

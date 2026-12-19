@@ -1,4 +1,4 @@
-/* Saltys footer water — loaded by site.js only once the footer is near the screen.
+/* Saltys footer water — SAVED, NOT LOADED (Dec 2026: footer uses boat.js). To bring it back, point site.js section 6 at ripple.js.
    A height-field wave sim (2D wave equation with damping) runs on a coarse grid on the CPU,
    and a WebGL2 shader lights its slopes over the navy. Sleeps when the water is calm or offscreen. */
 (() => {
